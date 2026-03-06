@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
+using System.Diagnostics.Eventing.Reader;
 using System.Drawing;
 using System.Linq;
 using System.Text;
@@ -16,6 +17,17 @@ namespace VILLANUEVA_IT202NS_LESSON4ACTIVIT
         {
             InitializeComponent();
             lstbox1.Visible = false;
+            comboBox1.Items.Add("Other1");
+            comboBox1.Items.Add("Other2");
+                comboBox1.Items.Add("Other3");
+                comboBox1.Items.Add("Other4");
+                comboBox1.Items.Add("Other5");
+                comboBox1.Items.Add("Other6");
+                comboBox1.Items.Add("Other7");
+                comboBox1.Items.Add("Other8");
+                comboBox1.Items.Add("Other9");
+                comboBox1.Items.Add("Other10");
+
 
         }
 
@@ -32,23 +44,44 @@ namespace VILLANUEVA_IT202NS_LESSON4ACTIVIT
             double.TryParse(txtdeposit.Text, out value7);
             double.TryParse(txtsavings.Text, out value8);
             double.TryParse(txtsalary.Text, out value9);
-            double.TryParse(txtother.Text, out value10);
-            double value11, value12, value13, value14, value15, value16;
-            double.TryParse(txtrate.Text, out value11);
-            double.TryParse(txtcutoff.Text, out value12);
-            double.TryParse(txtrate2.Text, out value13);
-            double.TryParse(txtcutoff2.Text, out value14);
-            double.TryParse(txtrate3.Text, out value15);
-            double.TryParse(txtcutoff3.Text, out value16);
-            txtincomecut.Text = (value11 * value12).ToString();
-            txtincomecut2.Text = (value13 * value14).ToString();
-            txtincomecut3.Text = (value15 * value16).ToString();
-            txtgross.Text = (double.Parse(txtincomecut.Text) + double.Parse(txtincomecut2.Text) + double.Parse(txtincomecut3.Text)).ToString();
-            double totalcontribution = (value1 + value2 + value3 + value4);
-            double totalloan = (value5 + value6 + value7 + value8 + value9 + value10);
-            txttotaldeduct.Text = (totalcontribution + totalloan).ToString();
-            txtnetincome.Text = (double.Parse(txtgross.Text) - double.Parse(txttotaldeduct.Text)).ToString();
-        }
+            double.TryParse(txtgross.Text, out value10);
+
+            if (string.IsNullOrEmpty(txtssscon.Text) ||
+                string.IsNullOrEmpty(txtphilcon.Text) ||
+                string.IsNullOrEmpty(txtpagibigcon.Text) ||
+                string.IsNullOrEmpty(txtincomecon.Text) ||
+                string.IsNullOrEmpty(txtsssloan.Text) ||
+                string.IsNullOrEmpty(txtpagibigload.Text) ||
+                string.IsNullOrEmpty(txtdeposit.Text) ||
+                string.IsNullOrEmpty(txtsavings.Text) ||
+                string.IsNullOrEmpty(txtsalary.Text) ||
+                string.IsNullOrEmpty(txtgross.Text))
+
+            {
+                MessageBox.Show("Please fill in all the deduction and gross income fields.");
+            }
+            else if (string.IsNullOrEmpty(txtrate.Text) ||
+                     string.IsNullOrEmpty(txtcutoff.Text) ||
+                     string.IsNullOrEmpty(txtincomecut.Text) ||
+                     string.IsNullOrEmpty(txtrate2.Text) ||
+                     string.IsNullOrEmpty(txtcutoff2.Text) ||
+                     string.IsNullOrEmpty(txtincomecut2.Text) ||
+                     string.IsNullOrEmpty(txtrate3.Text) ||
+                     string.IsNullOrEmpty(txtcutoff3.Text) ||
+                     string.IsNullOrEmpty(txtincomecut3.Text))
+            {
+                MessageBox.Show("Please enter valid numbers in the deduction and gross income fields.");
+
+            }
+            else
+            {
+                double totalcontribution = (value1 + value2 + value3 + value4);
+                double totalloan = (value5 + value6 + value7 + value8 + value9);
+                txttotaldeduct.Text = (totalcontribution + totalloan).ToString();
+                txtnetincome.Text = (double.Parse(txtgross.Text) - double.Parse(txttotaldeduct.Text)).ToString();
+            }
+ }
+
 
         private void btnNet_Click(object sender, EventArgs e)
         {
@@ -84,8 +117,9 @@ namespace VILLANUEVA_IT202NS_LESSON4ACTIVIT
             txtDepartment.Clear();
             txtEmployeenum.Clear();
             txtsalary.Clear();
-            txtother.Clear();
+    
             txtemployeestats.Clear();
+            txtfname.Focus();
         }
 
         private void btnexit_Click(object sender, EventArgs e)
@@ -99,7 +133,7 @@ namespace VILLANUEVA_IT202NS_LESSON4ACTIVIT
 
             lstbox1.Items.Clear();
             lstbox1.Items.Add($"Employee Number: {txtEmployeenum.Text}");
-            lstbox1.Items.Add($"First Name: {txtfname}");
+            lstbox1.Items.Add($"First Name: {txtfname.Text}");
             lstbox1.Items.Add($"Middle Name: {txtmiddlen.Text}");
             lstbox1.Items.Add($"Designation: {txtdesig.Text}");
             lstbox1.Items.Add($"Employee Status: {txtemployeestats.Text}");
@@ -124,7 +158,7 @@ namespace VILLANUEVA_IT202NS_LESSON4ACTIVIT
             lstbox1.Items.Add($"PAG-IBIG LOAD: {txtpagibigload.Text}");
             lstbox1.Items.Add($"DEPOSIT: {txtdeposit.Text}");
             lstbox1.Items.Add($"SALARY LOAN: {txtsalary.Text}");
-            lstbox1.Items.Add($"OTHER LOAN: {txtother.Text}");
+          
             lstbox1.Items.Add($"==========================================");
             lstbox1.Items.Add($"TOTAL DEDUCTION: {txttotaldeduct.Text}");
             lstbox1.Items.Add($"GROSS INCOME: {txtgross.Text}");
@@ -176,7 +210,9 @@ namespace VILLANUEVA_IT202NS_LESSON4ACTIVIT
             double value1, value2;
             double.TryParse(txtrate.Text, out value1);
             double.TryParse(txtcutoff.Text, out value2);
-            txtincomecut.Text = (value1 * value2).ToString();
+            double txtincomecut11 = (value1 * value2);
+            txtincomecut.Text = txtincomecut11.ToString("n"); 
+  
         }
 
         private void txtincomecut2_TextChanged(object sender, EventArgs e)
@@ -184,32 +220,199 @@ namespace VILLANUEVA_IT202NS_LESSON4ACTIVIT
             double value1, value2;
             double.TryParse(txtrate2.Text, out value1);
             double.TryParse(txtcutoff2.Text, out value2);
-            txtincomecut2.Text = (value1 * value2).ToString();
+            double txtincomecut12 = (value1 * value2);
+            txtincomecut2.Text = txtincomecut12.ToString("n");
         }
 
         private void txtincomecut3_TextChanged(object sender, EventArgs e)
         {
-            double value1, value2;
+            double value1, value2,value3,value4, value5;
             double.TryParse(txtrate3.Text, out value1);
             double.TryParse(txtcutoff3.Text, out value2);
-            txtincomecut3.Text = (value1 * value2).ToString();
+            double.TryParse(txtincomecut.Text, out value3);
+            double.TryParse(txtincomecut2.Text, out value4);
+            double txtincomecut13 = (value1 * value2);
+            txtincomecut3.Text = txtincomecut13.ToString("n");
+            double.TryParse(txtincomecut3.Text, out value5);
+
+            txtgross.Text = (value5 + value3 + value4).ToString();
         }
 
         private void txtgross_TextChanged(object sender, EventArgs e)
-        {
-            double value1, value2,value3,value4,value5,value6;
-            double.TryParse(txtrate.Text, out value1);
-            double.TryParse(txtcutoff.Text, out value2);
-            double.TryParse(txtrate2.Text, out value3);
-            double.TryParse(txtcutoff2.Text, out value4);
-            double.TryParse(txtrate3.Text, out value5);
-            double.TryParse(txtcutoff3.Text, out value6);
-            txtincomecut.Text = (value1 * value2).ToString();
-            txtincomecut2.Text = (value3 * value4).ToString();
-            txtincomecut3.Text = (value5 * value6).ToString();
-            txtgross.Text = (double.Parse(txtincomecut.Text) + double.Parse(txtincomecut2.Text) + double.Parse(txtincomecut3.Text)).ToString();
+        {      
 
         }
+
+        private void txtcutoff_TextChanged(object sender, EventArgs e)
+        {
+            double value4;
+            if (!double.TryParse(txtcutoff.Text, out value4))
+            {
+                MessageBox.Show("Please enter a valid number for cutoff.");
+                txtcutoff.Clear();
+            }
+             else
+            {
+                double value1, value2;
+                double.TryParse(txtrate.Text, out value1);
+                double.TryParse(txtcutoff.Text, out value2)
+                    ;
+                txtincomecut.Text = (value1 * value2).ToString();
+            }
+            
+        }
+
+        private void txtcutoff2_TextChanged(object sender, EventArgs e)
+        {
+            double value4;
+            if (!double.TryParse(txtcutoff2.Text, out value4))
+            {
+                MessageBox.Show("Please enter a valid number for cutoff.");
+                txtcutoff2.Clear();
+            }
+            else
+            {
+                double value1, value2;
+                double.TryParse(txtrate2.Text, out value1);
+                double.TryParse(txtcutoff2.Text, out value2)
+                    ;
+                txtincomecut.Text = (value1 * value2).ToString();
+            }
+
+        }
+
+        private void txtcutoff3_TextChanged(object sender, EventArgs e)
+        {
+            double value4;
+            if (!double.TryParse(txtcutoff.Text, out value4))
+            {
+                MessageBox.Show("Please enter a valid number for cutoff.");
+                txtcutoff3.Clear();
+            }
+            else
+            {
+                double value1, value2;
+                double.TryParse(txtrate3.Text, out value1);
+                double.TryParse(txtcutoff3.Text, out value2)
+                    ;
+                txtincomecut3.Text = (value1 * value2).ToString();
+            }
+        }
+
+        private void comboBox1_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void Form1_Load(object sender, EventArgs e)
+        {
+     
+        }
+
+        private void txtrate_TextChanged(object sender, EventArgs e)
+        {
+            double value1,value2;
+            if (!double.TryParse(txtrate.Text, out value1))
+            {
+                MessageBox.Show("Please enter a valid number.");
+                txtrate.Clear();
+            }
+            else
+            {
+                double.TryParse(txtrate.Text, out  value2);
+            }
+        }
+
+        private void txtEmployeenum_TextChanged(object sender, EventArgs e)
+        {
+            double value1;
+            if (! double.TryParse(txtEmployeenum.Text, out value1 ))
+            {
+                MessageBox.Show("Please enter a valid employee number.");
+                txtEmployeenum.Clear();
+            }
+             else
+            {
+                txtEmployeenum.Text = value1.ToString();
+            }
+        }
+
+        private void txtrate2_TextChanged(object sender, EventArgs e)
+        {
+            double value1, value2;
+            if (!double.TryParse(txtrate2.Text, out value1))
+            {
+                MessageBox.Show("Please enter a valid number.");
+                txtrate.Clear();
+            }
+            else
+            {
+                double.TryParse(txtrate2.Text, out value2);
+            }
+        }
+
+        private void txtrate3_TextChanged(object sender, EventArgs e)
+        {
+            double value1, value2;
+            if (!double.TryParse(txtrate3.Text, out value1))
+            {
+                MessageBox.Show("Please enter a valid number.");
+                txtrate.Clear();
+            }
+            else
+            {
+                double.TryParse(txtrate3.Text, out value2);
+            }
+        }
+
+        private void txtnetincome_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void txttotaldeduct_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void button2_Click(object sender, EventArgs e)
+        {
+            txtfname.Clear();
+            txtmiddlen.Clear();
+            txtlastn.Clear();
+            txtstatus.Clear();
+            txtdesig.Clear();
+            txtDepartment.Clear();
+            txtcivil.Clear();
+
+            txtrate.Clear();
+            txtcutoff.Clear();
+            txtincomecut.Clear();
+            txtrate2.Clear();
+            txtcutoff2.Clear();
+            txtincomecut2.Clear();
+            txtrate3.Clear();
+            txtcutoff3.Clear();
+            txtincomecut3.Clear();
+            txtssscon.Clear();
+            txtphilcon.Clear();
+            txtpagibigcon.Clear();
+            txtincomecon.Clear();
+            txtsssloan.Clear();
+            txtpagibigload.Clear();
+            txtdeposit.Clear();
+            txtsavings.Clear();
+            txtgross.Clear();
+            txttotaldeduct.Clear();
+            txtnetincome.Clear();
+            txtdesig.Clear();
+            txtDepartment.Clear();
+            txtEmployeenum.Clear();
+            txtsalary.Clear();
+
+            txtemployeestats.Clear();
+            txtfname.Focus();
+        }
     }
-  }
+}
 

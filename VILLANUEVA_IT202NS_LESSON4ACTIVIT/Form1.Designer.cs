@@ -30,7 +30,6 @@
         {
             this.button1 = new System.Windows.Forms.Button();
             this.txttotaldeduct = new System.Windows.Forms.TextBox();
-            this.txtother = new System.Windows.Forms.TextBox();
             this.txtsalary = new System.Windows.Forms.TextBox();
             this.txtsavings = new System.Windows.Forms.TextBox();
             this.txtdeposit = new System.Windows.Forms.TextBox();
@@ -106,9 +105,10 @@
             this.label2 = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
-            this.vScrollBar1 = new System.Windows.Forms.VScrollBar();
             this.lstbox1 = new System.Windows.Forms.ListBox();
             this.txtpaydate = new System.Windows.Forms.DateTimePicker();
+            this.comboBox1 = new System.Windows.Forms.ComboBox();
+            this.button2 = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.SuspendLayout();
             // 
@@ -129,13 +129,7 @@
             this.txttotaldeduct.ReadOnly = true;
             this.txttotaldeduct.Size = new System.Drawing.Size(173, 20);
             this.txttotaldeduct.TabIndex = 156;
-            // 
-            // txtother
-            // 
-            this.txtother.Location = new System.Drawing.Point(891, 590);
-            this.txtother.Name = "txtother";
-            this.txtother.Size = new System.Drawing.Size(173, 20);
-            this.txtother.TabIndex = 155;
+            this.txttotaldeduct.TextChanged += new System.EventHandler(this.txttotaldeduct_TextChanged);
             // 
             // txtsalary
             // 
@@ -256,11 +250,13 @@
             this.txtnetincome.ReadOnly = true;
             this.txtnetincome.Size = new System.Drawing.Size(173, 20);
             this.txtnetincome.TabIndex = 137;
+            this.txtnetincome.TextChanged += new System.EventHandler(this.txtnetincome_TextChanged);
             // 
             // txtgross
             // 
             this.txtgross.Location = new System.Drawing.Point(208, 698);
             this.txtgross.Name = "txtgross";
+            this.txtgross.ReadOnly = true;
             this.txtgross.Size = new System.Drawing.Size(173, 20);
             this.txtgross.TabIndex = 136;
             this.txtgross.TextChanged += new System.EventHandler(this.txtgross_TextChanged);
@@ -280,6 +276,7 @@
             this.txtcutoff3.Name = "txtcutoff3";
             this.txtcutoff3.Size = new System.Drawing.Size(173, 20);
             this.txtcutoff3.TabIndex = 134;
+            this.txtcutoff3.TextChanged += new System.EventHandler(this.txtcutoff3_TextChanged);
             // 
             // txtrate3
             // 
@@ -287,6 +284,7 @@
             this.txtrate3.Name = "txtrate3";
             this.txtrate3.Size = new System.Drawing.Size(173, 20);
             this.txtrate3.TabIndex = 133;
+            this.txtrate3.TextChanged += new System.EventHandler(this.txtrate3_TextChanged);
             // 
             // txtincomecut2
             // 
@@ -303,6 +301,7 @@
             this.txtcutoff2.Name = "txtcutoff2";
             this.txtcutoff2.Size = new System.Drawing.Size(173, 20);
             this.txtcutoff2.TabIndex = 131;
+            this.txtcutoff2.TextChanged += new System.EventHandler(this.txtcutoff2_TextChanged);
             // 
             // txtrate2
             // 
@@ -310,6 +309,7 @@
             this.txtrate2.Name = "txtrate2";
             this.txtrate2.Size = new System.Drawing.Size(173, 20);
             this.txtrate2.TabIndex = 130;
+            this.txtrate2.TextChanged += new System.EventHandler(this.txtrate2_TextChanged);
             // 
             // txtincomecut
             // 
@@ -326,6 +326,7 @@
             this.txtcutoff.Name = "txtcutoff";
             this.txtcutoff.Size = new System.Drawing.Size(173, 20);
             this.txtcutoff.TabIndex = 128;
+            this.txtcutoff.TextChanged += new System.EventHandler(this.txtcutoff_TextChanged);
             // 
             // txtrate
             // 
@@ -333,6 +334,7 @@
             this.txtrate.Name = "txtrate";
             this.txtrate.Size = new System.Drawing.Size(173, 20);
             this.txtrate.TabIndex = 127;
+            this.txtrate.TextChanged += new System.EventHandler(this.txtrate_TextChanged);
             // 
             // txtDepartment
             // 
@@ -347,10 +349,11 @@
             this.txtEmployeenum.Name = "txtEmployeenum";
             this.txtEmployeenum.Size = new System.Drawing.Size(173, 20);
             this.txtEmployeenum.TabIndex = 125;
+            this.txtEmployeenum.TextChanged += new System.EventHandler(this.txtEmployeenum_TextChanged);
             // 
             // btnexit
             // 
-            this.btnexit.Location = new System.Drawing.Point(770, 809);
+            this.btnexit.Location = new System.Drawing.Point(1002, 809);
             this.btnexit.Name = "btnexit";
             this.btnexit.Size = new System.Drawing.Size(110, 42);
             this.btnexit.TabIndex = 124;
@@ -360,7 +363,7 @@
             // 
             // btnpreview
             // 
-            this.btnpreview.Location = new System.Drawing.Point(610, 809);
+            this.btnpreview.Location = new System.Drawing.Point(856, 809);
             this.btnpreview.Name = "btnpreview";
             this.btnpreview.Size = new System.Drawing.Size(110, 42);
             this.btnpreview.TabIndex = 123;
@@ -370,7 +373,7 @@
             // 
             // btnprintpayslipt
             // 
-            this.btnprintpayslipt.Location = new System.Drawing.Point(422, 809);
+            this.btnprintpayslipt.Location = new System.Drawing.Point(664, 809);
             this.btnprintpayslipt.Name = "btnprintpayslipt";
             this.btnprintpayslipt.Size = new System.Drawing.Size(152, 42);
             this.btnprintpayslipt.TabIndex = 122;
@@ -774,13 +777,6 @@
             this.pictureBox1.TabIndex = 79;
             this.pictureBox1.TabStop = false;
             // 
-            // vScrollBar1
-            // 
-            this.vScrollBar1.Location = new System.Drawing.Point(651, 517);
-            this.vScrollBar1.Name = "vScrollBar1";
-            this.vScrollBar1.Size = new System.Drawing.Size(8, 8);
-            this.vScrollBar1.TabIndex = 158;
-            // 
             // lstbox1
             // 
             this.lstbox1.FormattingEnabled = true;
@@ -797,18 +793,37 @@
             this.txtpaydate.Size = new System.Drawing.Size(200, 20);
             this.txtpaydate.TabIndex = 160;
             // 
+            // comboBox1
+            // 
+            this.comboBox1.FormattingEnabled = true;
+            this.comboBox1.Location = new System.Drawing.Point(891, 590);
+            this.comboBox1.Name = "comboBox1";
+            this.comboBox1.Size = new System.Drawing.Size(173, 21);
+            this.comboBox1.TabIndex = 161;
+            this.comboBox1.SelectedIndexChanged += new System.EventHandler(this.comboBox1_SelectedIndexChanged);
+            // 
+            // button2
+            // 
+            this.button2.Location = new System.Drawing.Point(417, 809);
+            this.button2.Name = "button2";
+            this.button2.Size = new System.Drawing.Size(162, 42);
+            this.button2.TabIndex = 162;
+            this.button2.Text = "CANCEL";
+            this.button2.UseVisualStyleBackColor = true;
+            this.button2.Click += new System.EventHandler(this.button2_Click);
+            // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.SystemColors.ActiveCaption;
             this.ClientSize = new System.Drawing.Size(1382, 889);
+            this.Controls.Add(this.button2);
+            this.Controls.Add(this.comboBox1);
             this.Controls.Add(this.txtpaydate);
             this.Controls.Add(this.lstbox1);
-            this.Controls.Add(this.vScrollBar1);
             this.Controls.Add(this.button1);
             this.Controls.Add(this.txttotaldeduct);
-            this.Controls.Add(this.txtother);
             this.Controls.Add(this.txtsalary);
             this.Controls.Add(this.txtsavings);
             this.Controls.Add(this.txtdeposit);
@@ -886,6 +901,7 @@
             this.Controls.Add(this.pictureBox1);
             this.Name = "Form1";
             this.Text = "Form1";
+            this.Load += new System.EventHandler(this.Form1_Load);
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
@@ -896,7 +912,6 @@
 
         private System.Windows.Forms.Button button1;
         private System.Windows.Forms.TextBox txttotaldeduct;
-        private System.Windows.Forms.TextBox txtother;
         private System.Windows.Forms.TextBox txtsalary;
         private System.Windows.Forms.TextBox txtsavings;
         private System.Windows.Forms.TextBox txtdeposit;
@@ -972,9 +987,10 @@
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.PictureBox pictureBox1;
-        private System.Windows.Forms.VScrollBar vScrollBar1;
         private System.Windows.Forms.ListBox lstbox1;
         private System.Windows.Forms.DateTimePicker txtpaydate;
+        private System.Windows.Forms.ComboBox comboBox1;
+        private System.Windows.Forms.Button button2;
     }
 }
 
