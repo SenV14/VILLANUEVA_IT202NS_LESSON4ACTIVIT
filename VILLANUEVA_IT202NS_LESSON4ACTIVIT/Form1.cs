@@ -274,9 +274,8 @@ namespace VILLANUEVA_IT202NS_LESSON4ACTIVIT
             {
                 double value1, value2;
                 double.TryParse(txtrate2.Text, out value1);
-                double.TryParse(txtcutoff2.Text, out value2)
-                    ;
-                txtincomecut.Text = (value1 * value2).ToString();
+                double.TryParse(txtcutoff2.Text, out value2);
+                txtincomecut2.Text = (value1 * value2).ToString();
             }
 
         }
@@ -343,7 +342,7 @@ namespace VILLANUEVA_IT202NS_LESSON4ACTIVIT
             if (!double.TryParse(txtrate2.Text, out value1))
             {
                 MessageBox.Show("Please enter a valid number.");
-                txtrate.Clear();
+                txtrate2.Clear();
             }
             else
             {
@@ -412,6 +411,11 @@ namespace VILLANUEVA_IT202NS_LESSON4ACTIVIT
 
             txtemployeestats.Clear();
             txtfname.Focus();
+        }
+
+        private void txtssscon_TextChanged(object sender, EventArgs e)
+        {
+
         }
     }
 }

@@ -193,6 +193,7 @@
             this.txtssscon.Name = "txtssscon";
             this.txtssscon.Size = new System.Drawing.Size(173, 20);
             this.txtssscon.TabIndex = 146;
+            this.txtssscon.TextChanged += new System.EventHandler(this.txtssscon_TextChanged);
             // 
             // txtdesig
             // 
